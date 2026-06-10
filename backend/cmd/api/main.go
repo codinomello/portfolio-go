@@ -10,7 +10,7 @@ func main() {
 	mux := http.NewServeMux()
 
 	mux.HandleFunc("/health", func(w http.ResponseWriter, _ *http.Request) {
-		w.Write([]byte("bora bill"))
+		w.Write([]byte("🫚 api saudável"))
 	})
 
 	server := &http.Server{
@@ -21,6 +21,6 @@ func main() {
 		IdleTimeout:  60 * time.Second,
 	}
 
-	log.Println("API ONLINE :8080")
+	log.Println("🚪 :8080")
 	log.Fatal(server.ListenAndServe())
 }

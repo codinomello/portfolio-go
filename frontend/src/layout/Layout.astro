@@ -1,0 +1,29 @@
+---
+import '../styles/global.css';
+
+const { title } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/png" href="/images/icons/favicon.ico">
+    <title>{title}</title>
+    <!-- Prevent FOUC for theme -->
+    <script is:inline>
+      (function() {
+        const saved = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', saved);
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen transition-colors duration-300">
+    <div class="p-4 md:p-8 scanline crt-screen">
+      <div class="max-w-5xl mx-auto">
+        <slot />
+      </div>
+    </div>
+  </body>
+</html> 

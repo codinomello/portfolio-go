@@ -1,0 +1,106 @@
+---
+const languages = [
+  {
+    name: 'Português',
+    level: 'Nativo',
+    percent: 100,
+    flag: '🇧🇷',
+    color: 'text-green-400',
+    borderColor: 'border-green-400',
+    barColor: 'bg-green-400',
+    description: 'Língua materna',
+    code: 'PT-BR',
+  },
+  {
+    name: 'Inglês',
+    level: 'Avançado',
+    percent: 85,
+    flag: '🇺🇸',
+    color: 'text-cyan-400',
+    borderColor: 'border-cyan-400',
+    barColor: 'bg-cyan-400',
+    description: 'Leitura, escrita e conversação fluente',
+    code: 'EN-US',
+  },
+  {
+    name: 'Espanhol',
+    level: 'Intermediário',
+    percent: 60,
+    flag: '🇪🇸',
+    color: 'text-yellow-400',
+    borderColor: 'border-yellow-400',
+    barColor: 'bg-yellow-400',
+    description: 'Leitura fluente, escrita básica',
+    code: 'ES',
+  },
+  {
+    name: 'Japonês',
+    level: 'Básico',
+    percent: 20,
+    flag: '🇯🇵',
+    color: 'text-red-400',
+    borderColor: 'border-red-400',
+    barColor: 'bg-red-400',
+    description: 'Hiragana, katakana e vocabulário básico',
+    code: 'JA',
+  },
+];
+
+const levelMap: Record<string, string> = {
+  'Nativo':        '★★★★★',
+  'Avançado':      '★★★★☆',
+  'Intermediário': '★★★☆☆',
+  'Básico':        '★★☆☆☆',
+};
+---
+
+<section id="languages" class="border-4 border-double border-blue-400 p-8 mb-6 bg-linear-to-br from-blue-900/20 via-black/70 to-cyan-900/20 backdrop-blur-sm shadow-2xl shadow-blue-400/20">
+  <div class="flex items-center gap-3 mb-8">
+    <span class="text-4xl">🌐</span>
+    <h2 class="text-3xl text-blue-400 font-bold border-b-4 border-blue-400 pb-2 flex-1">
+      ╔═══ IDIOMAS.DAT ═══╗
+    </h2>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-5">
+    {languages.map((lang) => (
+      <div class={`border-2 ${lang.borderColor} p-5 bg-linear-to-br from-black/60 to-black/30 hover:scale-[1.02] transition-all duration-300 shadow-md group`}>
+        <div class="flex items-center justify-between mb-3 flex-wrap gap-2">
+          <div class="flex items-center gap-3">
+            <span class="text-3xl">{lang.flag}</span>
+            <div>
+              <p class={`${lang.color} font-bold text-lg leading-tight`}>{lang.name}</p>
+              <p class="text-gray-400 text-xs font-mono">{lang.code}</p>
+            </div>
+          </div>
+          <div class="text-right">
+            <span class={`${lang.color} font-bold text-sm px-2 py-1 border ${lang.borderColor} bg-black/50`}>
+              {lang.level.toUpperCase()}
+            </span>
+            <p class={`${lang.color} text-xs mt-1 tracking-widest`}>{levelMap[lang.level]}</p>
+          </div>
+        </div>
+
+        <p class="text-gray-300 text-xs mb-3 italic">{lang.description}</p>
+
+        <div class={`border ${lang.borderColor} h-5 relative overflow-hidden bg-black/60`}>
+          <div
+            class={`h-full ${lang.barColor} opacity-80 transition-all duration-1000 flex items-center`}
+            style={`width: ${lang.percent}%`}
+          >
+            <div class="absolute inset-0 bg-linear-to-r from-transparent via-white/20 to-transparent"></div>
+          </div>
+          <span class={`absolute right-2 top-1/2 -translate-y-1/2 ${lang.color} font-bold text-xs`}>
+            {lang.percent}%
+          </span>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <div class="mt-6 border-2 border-blue-400 p-4 bg-linear-to-r from-blue-900/20 to-cyan-900/20 text-center">
+    <p class="text-blue-400 font-bold text-sm">
+      🌍 COMUNICAÇÃO GLOBAL · 4 IDIOMAS · SEMPRE APRENDENDO
+    </p>
+  </div>
+</section>

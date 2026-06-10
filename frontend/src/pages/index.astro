@@ -1,19 +1,23 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import Layout from '../layout/Layout.astro';
 import Nav from '../components/react/Nav.tsx';
 import HomeSection from '../components/HomeSection.astro';
 import AboutSection from '../components/AboutSection.astro';
 import SkillsSection from '../components/SkillsSection.astro';
+import LanguagesSection from '../components/LanguagesSection.astro';
+import CertificationsSection from '../components/CertificationsSection.astro';
 import ProjectsSection from '../components/ProjectsSection.astro';
 import ContactSection from '../components/ContactSection.astro';
 import Footer from '../components/Footer.astro';
 ---
 
-<Layout title="Codinomello - Full-Stack Developer">
+<Layout title="Portfólio - Codinomello">
   <Nav client:load />
   <HomeSection />
   <AboutSection />
   <SkillsSection />
+  <LanguagesSection />
+  <CertificationsSection />
   <ProjectsSection />
   <ContactSection />
   <Footer />

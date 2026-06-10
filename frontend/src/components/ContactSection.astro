@@ -5,27 +5,27 @@
       ╔═══ CONTATO.INI ═══╗
     </h2>
   </div>
-  
+
   <div class="grid md:grid-cols-2 gap-6">
-    <div class="border-4 border-double border-cyan-400 p-6 bg-linear-to-br from-cyan-900/30 to-blue-900/30 shadow-lg shadow-cyan-400/20">
-      <p class="text-cyan-400 font-bold mb-5 text-xl flex items-center gap-2">
-        <span class="text-2xl">🔗</span> CONECTE-SE COMIGO
+    <div class="border-4 border-double border-cyan-400 p-6 bg-linear-to-br from-cyan-900/20 to-blue-900/20 shadow-lg shadow-cyan-400/10">
+      <p class="text-cyan-400 font-bold mb-5 text-lg flex items-center gap-2">
+        <span>🔗</span> CONECTE-SE COMIGO
       </p>
-      <div class="space-y-4">
+      <div class="space-y-3">
         {[
-          { icon: '🐙', label: 'GITHUB', value: 'github.com/codinomello', href: 'https://github.com/codinomello', color: 'text-purple-400' },
-          { icon: '✉️', label: 'EMAIL', value: 'contact@codinomello.dev', href: 'mailto:contact@codinomello.dev', color: 'text-red-400' },
-          { icon: '💼', label: 'LINKEDIN', value: 'linkedin.com/in/codinomello', href: 'https://linkedin.com/in/codinomello', color: 'text-blue-400' },
-          { icon: '🐦', label: 'TWITTER', value: '@codinomello', href: 'https://twitter.com/codinomello', color: 'text-cyan-400' },
+          { icon: '🐙', label: 'GITHUB',   value: 'github.com/codinomello',       href: 'https://github.com/codinomello',         color: 'text-purple-400' },
+          { icon: '✉️', label: 'EMAIL',    value: 'contact@codinomello.dev',       href: 'mailto:contact@codinomello.dev',         color: 'text-red-400' },
+          { icon: '💼', label: 'LINKEDIN', value: 'linkedin.com/in/codinomello',  href: 'https://linkedin.com/in/codinomello',    color: 'text-blue-400' },
+          { icon: '🐦', label: 'TWITTER',  value: '@codinomello',                  href: 'https://twitter.com/codinomello',        color: 'text-cyan-400' },
         ].map((item) => (
-          <div class="flex items-center gap-3 flex-wrap border-2 border-green-400 p-3 bg-black/50 hover:bg-green-400/10 transition-all">
+          <div class="flex items-center gap-3 flex-wrap border-2 border-green-400 p-3 hover:bg-green-400/10 transition-all">
             <span class="text-2xl">{item.icon}</span>
-            <span class="text-green-400 font-bold min-w-25">{item.label}:</span>
+            <span class="text-green-400 font-bold text-sm min-w-20">{item.label}:</span>
             <a
               href={item.href}
               target="_blank"
               rel="noopener noreferrer"
-              class={`${item.color} hover:text-white underline font-bold flex-1`}
+              class={`${item.color} hover:underline font-bold text-sm flex-1 break-all`}
             >
               {item.value}
             </a>
@@ -33,27 +33,24 @@
         ))}
       </div>
     </div>
-    
+
+    <!-- Stats -->
     <div class="space-y-4">
-      <div class="border-4 border-double border-fuchsia-400 p-6 bg-linear-to-br from-fuchsia-900/30 to-purple-900/30 shadow-lg shadow-fuchsia-400/20">
-        <pre class="text-fuchsia-400 text-center text-sm leading-tight">
-   ╔════════════════════════════════╗
-   ║  OBRIGADO PELA VISITA! 🎉     ║
-   ║  VAMOS CODAR JUNTOS! 💻       ║
-   ╚════════════════════════════════╝
-        </pre>
+      <div class="border-4 border-double border-fuchsia-400 p-5 bg-linear-to-br from-fuchsia-900/20 to-purple-900/20 shadow-lg shadow-fuchsia-400/10 text-center">
+        <p class="text-fuchsia-400 font-bold text-base">OBRIGADO PELA VISITA! 🎉</p>
+        <p class="text-fuchsia-400 font-bold text-base">VAMOS CODAR JUNTOS! 💻</p>
       </div>
-      
-      <div class="border-2 border-yellow-400 p-6 bg-linear-to-br from-yellow-900/20 to-orange-900/20 shadow-lg">
-        <p class="text-yellow-400 font-bold mb-3 text-center text-lg">📊 ESTATÍSTICAS</p>
+
+      <div class="border-2 border-yellow-400 p-5 bg-linear-to-br from-yellow-900/20 to-orange-900/20 shadow-lg">
+        <p class="text-yellow-400 font-bold mb-3 text-center text-base">📊 ESTATÍSTICAS</p>
         <div class="grid grid-cols-2 gap-3">
           {[
-            { label: 'Projetos', value: '50+', icon: '🚀' },
-            { label: 'Commits', value: '1000+', icon: '📝' },
-            { label: 'Cafés', value: '∞', icon: '☕' },
-            { label: 'Bugs', value: '0', icon: '🐛' },
+            { label: 'Projetos',  value: '50+',  icon: '🚀' },
+            { label: 'Commits',   value: '1k+',  icon: '📝' },
+            { label: 'Cafés',     value: '∞',    icon: '☕' },
+            { label: 'Bugs fixados', value: '0',  icon: '🐛' },
           ].map((stat) => (
-            <div class="text-center border border-cyan-400 p-3 bg-black/50 hover:bg-cyan-400/10 transition-all">
+            <div class="text-center border border-cyan-400 p-3 hover:bg-cyan-400/10 transition-all">
               <div class="text-3xl mb-1">{stat.icon}</div>
               <div class="text-cyan-400 font-bold text-xl">{stat.value}</div>
               <div class="text-green-400 text-xs">{stat.label}</div>
